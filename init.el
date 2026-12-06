@@ -1,4 +1,4 @@
-;;; +++ Initial configuration +++
+;;; +++ Initial configuration +++ -*- lexical-binding: t; -*-
 
 ;;; Init
 
@@ -734,10 +734,17 @@ apps are not started from a shell."
         ("TAB" . nil)
         ("<tab>" . nil)
         ("C-c y" . yas-expand)
-        ("C-c C-y" . yas-describe-tables))
+        ("C-c C-y C-t" . yas-describe-tables)
+        ("C-c C-y C-y" . consult-yasnippet)
+        )
   )
 
 (use-package yasnippet-snippets)
+
+(use-package consult-yasnippet
+  :ensure t
+  :after (consult yasnippet)
+  )
 
 ;;; Languages
 
