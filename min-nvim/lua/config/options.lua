@@ -58,3 +58,4 @@ vim.opt.foldlevelstart = 99  -- start with all folds open
 -- zw - marked as wrong
 vim.opt.spell = true
 vim.opt.spelllang = { 'en_gb' }
+vim.opt.spellfile = vim.fn.expand("~") .. "/.vim-spell.add"
