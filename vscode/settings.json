@@ -150,6 +150,10 @@
   "editor.fontLigatures": false,
   "terminal.integrated.fontFamily": "FiraCode Nerd Font Mono",
   "jest.runMode": "on-demand",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+  },
   "github.copilot.enable": {
     "*": false,
     "plaintext": false,
