@@ -4,6 +4,10 @@
     "command": "workbench.action.quit"
   },
   {
+    "key": "ctrl+x ctrl+c",
+    "command": "workbench.action.quit"
+  },
+  {
     "key": "ctrl+shift+enter",
     "command": "workbench.action.toggleMaximizedPanel"
   },
@@ -49,6 +53,21 @@
   {
     "key": "alt+x",
     "command": "-workbench.action.showCommands"
+  },
+  {
+    "key": "ctrl+o",
+    "command": "-lineBreakInsert",
+    "when": "textInputFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+o",
+    "command": "-editor.action.insertLineBefore",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+o",
+    "command": "-java.action.showExtendedOutline",
+    "when": "inQuickOpen && javaLSReady"
   },
   // {
   //   "key": "escape",
