@@ -14,6 +14,11 @@
        (emacs-init-time)
        gcs-done)))))
 
+(when (eq system-type 'darwin)
+  (setenv "MACOSX_DEPLOYMENT_TARGET"
+          (or (getenv "MACOSX_DEPLOYMENT_TARGET")
+              (string-trim (shell-command-to-string "sw_vers -productVersion")))))
+
 (use-package emacs
   :init
   (setq custom-file (expand-file-name "custom.el" user-emacs-directory))

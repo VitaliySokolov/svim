@@ -66,3 +66,29 @@ brew install btop
 ```sh
 ln -s "$PWD/mc/ini" ~/.config/mc/ini
 ```
+
+# Zshrc
+```sh
+# fzf history search
+fzf-history-and-insert() {
+  zle fzf-history-widget
+  zle vi-insert
+}
+zle -N fzf-history-and-insert
+bindkey -M vicmd '/' fzf-history-and-insert
+
+# git switch with fzf
+unalias gsw
+gsw() {
+  if [ $# -eq 0 ]; then
+    local branch
+    branch=$(git reflog | grep "checkout:" | awk '{print $NF}' | awk '!seen[$0]++' | fzf --height 40% --reverse --prompt="Switch to recent branch > ")
+    if [ -n "$branch" ]; then
+      git switch "$branch"
+    fi
+  else
+    git switch "$@"
+  fi
+}
+
+```
